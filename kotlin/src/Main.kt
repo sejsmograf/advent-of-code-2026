@@ -1,3 +1,5 @@
+val days = listOf(Day01())
+
 fun main() {
-	println("Hello, world!")
+	days.last().part1()
 }
