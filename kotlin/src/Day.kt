@@ -3,8 +3,13 @@ import java.nio.file.Path
 abstract class Day(
 	private val dayNumber: Int
 ) {
-	abstract fun part1(): Unit
-	abstract fun part2(): Unit
+	abstract fun part1(): Number
+	abstract fun part2(): Number
+
+	fun run() {
+		println("silver: ${part1()}")
+		println("gold:   ${part2()}")
+	}
 
 
 	fun readInput(isSampleInput: Boolean = false): List<String> {
