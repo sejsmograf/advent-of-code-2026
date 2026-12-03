@@ -1,30 +1,21 @@
-class Day03: Day(3) {
-
+class Day03 : Day(3) {
     override fun part1(): Number {
-        val treePairsGrid = readInput().map { line -> treePairsInHorizontalLine(treesInHorizontalLine(line)) }
+        val coords = treeCoordinates(readInput(false))
 
-        return treePairsGrid.flatMapIndexed { lineIndex, treePairsInLine -> 
-            treePairsInLine.map { treePair ->
-                val treeDistance = treePair.second - treePair.first
-                val lookUpLineIndex = lineIndex + treeDistance
-                treePairsGrid.getOrNull(lookUpLineIndex)?.count { pair -> pair == treePair } ?: 0
-            }
-        }.sum()
-    }
-
-    private fun treePairsInHorizontalLine(treeLine: List<Int>) =
-        treeLine.flatMapIndexed { i, treeIndex ->
-            (i+1).rangeUntil(treeLine.size).map { j ->
-                Pair(treeIndex, treeLine[j])
+        return coords.sumOf { topLeft ->
+            coords.filter { it.first == topLeft.first && it.second > topLeft.second }.sumOf { topRight ->
+                val distance = topRight.second - topLeft.second
+                val bottomLeft = coords.find { it.first == topLeft.first + distance && it.second == topLeft.second }
+                val bottomRight = coords.find { it.first == topLeft.first + distance && it.second == topRight.second }
+                if (bottomLeft != null && bottomRight != null) 1 else 0
             }
         }
-
-    private fun treesInHorizontalLine(line: String) = 
-        line.mapIndexedNotNull { charIndex, char -> charIndex.takeIf { char == '#' } }
-
-
-
-    override fun part2(): Number {
-        return 0
     }
-} 
+
+    private fun treeCoordinates(input: List<String>) =
+        input.flatMapIndexed { lineIndex, line -> treesInLine(line).map { Pair(lineIndex, it) } }
+
+    private fun treesInLine(line: String) = line.mapIndexedNotNull { charIndex, char -> charIndex.takeIf { char == '#' } }
+
+    override fun part2(): Number = 0
+}
